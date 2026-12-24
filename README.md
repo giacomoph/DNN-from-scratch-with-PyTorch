@@ -1,4 +1,4 @@
-# essential PyTorch DNN from scratch
+# tabular-dnn-lab
 
 Studio di Deep Neural Network tabulari in PyTorch per la classificazione binaria sbilanciata, propedeutico all'analisi segnale contro fondo nella fisica delle alte energie. La rete viene costruita da zero, un passo alla volta.
 
