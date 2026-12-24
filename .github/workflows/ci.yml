@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quick-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Installa le dipendenze
+        run: |
+          # Build CPU di torch: i runner non hanno GPU e la build CUDA pesa diversi GB.
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Quick test sintetico
+        run: python main.py --config configs/baseline.yaml --synthetic
+      - name: Confronto esperimenti
+        run: python compare.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: figures
+          path: results/figures/

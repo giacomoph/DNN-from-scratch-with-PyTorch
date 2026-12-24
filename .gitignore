@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Ambienti virtuali e segreti
+.venv/
+venv/
+.env
+
+# Dati e checkpoint (mai versionati)
+data/*.csv
+data/*.zip
+data/*.arff
+results/checkpoints/*.pt
+
+# Sistema / editor
+.DS_Store
+.vscode/
+.idea/
