@@ -43,7 +43,7 @@ Apri `train_minimal.ipynb` in VS Code (o nel Codespace), scegli il kernel Python
 python train_minimal.py
 ```
 
-Entrambi generano 200 eventi casuali con 6 feature, li passano in una rete non ancora allenata (6 → 16 → 8 → 1, ReLU e sigmoide finale) e stampano le forme dei tensori e le prime 5 probabilità. Il notebook calcola anche la loss iniziale, attesa intorno a ln 2 ≈ 0.69. Non serve scaricare dati. Senza un seed, i valori cambiano a ogni esecuzione.
+Entrambi generano 200 eventi casuali con 6 feature, li passano in una rete non ancora allenata (6 → 16 → 8 → 1, ReLU e sigmoide finale) e stampano le forme dei tensori e le prime 5 probabilità. Il notebook calcola anche la loss iniziale, attesa intorno a ln 2 ≈ 0.69, e la confronta con i due casi limite: predizioni tutte giuste e tutte sbagliate. Non serve scaricare dati. Senza un seed, i valori cambiano a ogni esecuzione.
 
 ## Versione precedente
 
