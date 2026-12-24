@@ -8,7 +8,7 @@ Studio di Deep Neural Network tabulari in PyTorch per la classificazione binaria
 - [x] Istruzioni per scaricare i dataset
 - [x] Definizione della rete e forward pass su dati casuali
 - [x] Notebook di studio `train_minimal.ipynb`, con una sezione per fase
-- [ ] Loss function
+- [x] Loss function (`nn.BCELoss`), nel notebook
 - [ ] Training loop
 - [ ] Dati reali
 
@@ -43,7 +43,7 @@ Apri `train_minimal.ipynb` in VS Code (o nel Codespace), scegli il kernel Python
 python train_minimal.py
 ```
 
-Entrambi generano 200 eventi casuali con 6 feature, li passano in una rete non ancora allenata (6 → 16 → 8 → 1, ReLU e sigmoide finale) e stampano le forme dei tensori e le prime 5 probabilità. Non serve scaricare dati. Senza un seed, i valori cambiano a ogni esecuzione.
+Entrambi generano 200 eventi casuali con 6 feature, li passano in una rete non ancora allenata (6 → 16 → 8 → 1, ReLU e sigmoide finale) e stampano le forme dei tensori e le prime 5 probabilità. Il notebook calcola anche la loss iniziale, attesa intorno a ln 2 ≈ 0.69. Non serve scaricare dati. Senza un seed, i valori cambiano a ogni esecuzione.
 
 ## Versione precedente
 
