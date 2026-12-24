@@ -1,20 +1,18 @@
 # Dati
 
-I file in questa cartella non vengono versionati (vedi `.gitignore`). Per provare la pipeline senza scaricare nulla basta `--synthetic`: `src/dataset.py` genera un dataset sbilanciato con `sklearn.datasets.make_classification`.
+I CSV in questa cartella non vengono versionati (vedi `.gitignore`). I comandi vanno eseguiti dalla root del repository.
 
-I comandi vanno eseguiti dalla root del repository.
+## Credit Card Fraud
 
-## Credit Card Fraud (default nei config)
-
-Circa 285.000 transazioni, 0,17% di frodi (segnale). File da circa 150 MB.
+Circa 285.000 transazioni, 0,17% di frodi (segnale). File da circa 150 MB, target nella colonna `Class`.
 
 ```bash
 curl -L -o data/creditcard.csv https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv
 ```
 
-In alternativa, da [Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) (serve un account): estrai `creditcard.csv` in `data/`.
+In alternativa, da [Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) (serve un account).
 
-I config sono già impostati per questo file. La colonna `Time` viene esclusa e le righe duplicate rimosse, così la stessa transazione non può finire sia nel train sia nel test.
+Contiene righe duplicate: vanno rimosse prima dello split, altrimenti la stessa transazione può finire sia nel train sia nel test. Se escludi la colonna `Time`, cerca i duplicati dopo averla tolta.
 
 ## HTRU2 Pulsar
 
@@ -25,16 +23,4 @@ curl -L -o data/htru2.zip https://archive.ics.uci.edu/static/public/372/htru2.zi
 unzip data/htru2.zip HTRU_2.csv -d data/
 ```
 
-Il file non ha intestazione, quindi nel config la sezione `data` va modificata così:
-
-```yaml
-data:
-  path: data/HTRU_2.csv
-  header: false
-  target: 8
-  drop_columns: []
-```
-
-## Un altro dataset
-
-Serve un CSV con feature numeriche, nessun valore mancante e un target con valori 0 (fondo) e 1 (segnale).
+Il file non ha intestazione (`pd.read_csv(..., header=None)`): le colonne 0-7 sono le feature, la 8 è il target.
